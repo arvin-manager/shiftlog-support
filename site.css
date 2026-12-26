@@ -84,5 +84,5 @@ footer small { color: var(--muted); }
   .wrap { width: calc(100% - 2rem); }
   .hero .wrap, .features section { grid-template-columns: 1fr; }
   .hero .wrap { row-gap: 1.75rem; }
-  figure img { width: min(100%, 13rem); }
+  figure img { width: min(100%, 13rem); } .hero figure { width: min(100%, 19rem); } .hero figure img { width: 100%; }
 }
