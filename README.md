@@ -10,7 +10,12 @@ Plan a rotating schedule, track hours across midnight and estimate pay. Try eith
 | 한국어 | [근무수첩](https://arvin-manager.github.io/shiftlog-support/ko.html) | [교대근무표 만들기](https://arvin-manager.github.io/shiftlog-support/rotating-shift-ko.html) | [야간 근무시간 계산기](https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ko.html) |
 | Deutsch | [Schichtbuch](https://arvin-manager.github.io/shiftlog-support/de.html) | [Schichtplan berechnen](https://arvin-manager.github.io/shiftlog-support/rotating-shift-de.html) | [Nachtschicht berechnen](https://arvin-manager.github.io/shiftlog-support/night-shift-hours-de.html) |
 
-[Support](https://arvin-manager.github.io/shiftlog-support/support.html) · [Privacy](https://arvin-manager.github.io/shiftlog-support/privacy.html) · [Report a problem](https://github.com/arvin-manager/shiftlog-support/issues)
+## 四班二輪與 4勤2休
+
+- [四班二輪年度班表](https://arvin-manager.github.io/shiftlog-support/annual-shifts-tw.html) — 用一個已知的白班或夜班對齊週期，查每個月有幾次週六、週日連休。[下載 2027 年班表範例](https://arvin-manager.github.io/shiftlog-support/annual-shifts-tw-2027.csv)
+- [4勤2休の年間カレンダー](https://arvin-manager.github.io/shiftlog-support/annual-shifts-ja.html) — 月ごとの出勤日数と年間休日を計算できます。[2027年の勤務表サンプル](https://arvin-manager.github.io/shiftlog-support/annual-shifts-ja-2027.csv)
+
+[Worked examples · 排班說明 · 使い方](https://github.com/arvin-manager/shiftlog-support/wiki) · [Support](https://arvin-manager.github.io/shiftlog-support/support.html) · [Privacy](https://arvin-manager.github.io/shiftlog-support/privacy.html) · [Report a problem](https://github.com/arvin-manager/shiftlog-support/issues)
 
 ## Website maintenance
 
@@ -18,5 +23,5 @@ GitHub Pages serves the main branch from the root of the support repository. All
 
 - Five product pages use English at the root and Traditional Chinese, Japanese, Korean and German at zh-tw.html, ja.html, ko.html and de.html.
 - Each language has a rotating-shift calculator (2 on / 2 off, 4 on / 2 off, 4 on / 4 off) and an overnight-hours calculator. The schedule link stores only the date, cycle day and pattern in the fragment. Older links without a pattern still use 2 on / 2 off.
-- sitemap.xml and its plain-text mirror sitemap.txt list all 15 canonical pages. Keep language links reciprocal within each set of five. The homepage still handles old language queries and support and privacy pages still use the lang parameter.
+- sitemap.xml and its plain-text mirror sitemap.txt list all 17 canonical pages. The annual calendar is available in Traditional Chinese and Japanese only. Keep alternate links reciprocal within each language group. The homepage still handles old language queries and support and privacy pages still use the lang parameter.
 - Store links and Smart App Banners keep the shiftlog_web campaign. The calculators run locally without analytics scripts, cookies or server-side storage.

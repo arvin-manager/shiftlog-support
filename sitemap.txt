@@ -1,4 +1,6 @@
 https://arvin-manager.github.io/shiftlog-support/
+https://arvin-manager.github.io/shiftlog-support/annual-shifts-ja.html
+https://arvin-manager.github.io/shiftlog-support/annual-shifts-tw.html
 https://arvin-manager.github.io/shiftlog-support/de.html
 https://arvin-manager.github.io/shiftlog-support/ja.html
 https://arvin-manager.github.io/shiftlog-support/ko.html

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4勤2休カレンダー｜年間休日・月の出勤日数を計算、Excel用CSVも無料｜シフト手帳</title>
+<meta name="description" content="4勤2休の年間休日は平年で121日または122日。シフトの起点を合わせると、月ごとの出勤日数や夜勤の回数、土日が連休になる日がわかります。Excel用のCSVも無料で保存できます。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arvin-manager.github.io/shiftlog-support/annual-shifts-ja.html">
+<link rel="alternate" hreflang="zh-TW" href="https://arvin-manager.github.io/shiftlog-support/annual-shifts-tw.html">
+<link rel="alternate" hreflang="ja" href="https://arvin-manager.github.io/shiftlog-support/annual-shifts-ja.html">
+<link rel="sitemap" type="application/xml" href="https://arvin-manager.github.io/shiftlog-support/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="4勤2休カレンダー｜年間休日・月の出勤日数を計算、Excel用CSVも無料｜シフト手帳">
+<meta property="og:description" content="4勤2休の年間休日は平年で121日または122日。シフトの起点を合わせると、月ごとの出勤日数や夜勤の回数、土日が連休になる日がわかります。Excel用のCSVも無料で保存できます。">
+<meta property="og:url" content="https://arvin-manager.github.io/shiftlog-support/annual-shifts-ja.html">
+<meta property="og:image" content="https://arvin-manager.github.io/shiftlog-support/brand-mark.png">
+<meta name="apple-itunes-app" content="app-id=6821770294, affiliate-data=pt=129045021&amp;ct=shiftlog_web">
+<link rel="icon" href="brand-mark.png">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "4勤2休の年間カレンダー", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "description": "4勤2休の年間休日は平年で121日または122日。シフトの起点を合わせると、月ごとの出勤日数や夜勤の回数、土日が連休になる日がわかります。Excel用のCSVも無料で保存できます。", "inLanguage": "ja", "url": "https://arvin-manager.github.io/shiftlog-support/annual-shifts-ja.html", "image": "https://arvin-manager.github.io/shiftlog-support/brand-mark.png"}</script>
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="annual.css">
+<script defer src="annual.js"></script>
+</head>
+<body class="tool annual">
+<a class="skip-link" href="#content">本文へ</a>
+<header><div class="wrap"><div class="brand"><img src="brand-mark.png" alt="" width="36" height="36">シフト手帳</div><nav aria-label="言語"><a href="./" lang="en" hreflang="en">English</a> <a href="annual-shifts-tw.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a> <span aria-current="page">日本語</span> <a href="ko.html" lang="ko" hreflang="ko">한국어</a> <a href="de.html" lang="de" hreflang="de">Deutsch</a></nav></div></header>
+<main id="content">
+<section class="tool-hero">
+<div class="wrap">
+<a class="back" href="ja.html">‹ シフト手帳</a>
+<h1>4勤2休の年間カレンダー</h1>
+<p class="lead">4勤2休の年間休日は平年で121日または122日。シフトの起点を合わせると、月ごとの出勤日数や夜勤の回数、土日が連休になる日がわかります。Excel用のCSVも無料で保存できます。</p>
+<form class="panel" id="annual" hidden data-d="日勤" data-n="夜勤" data-r="休み" data-w="勤務">
+  <label>勤務パターン<select name="cycle"><option value="DDDDRRNNNNRR">日勤4日・休2日・夜勤4日・休2日</option><option value="WWWWRR">4勤2休（昼夜の区別なし）</option><option value="DDRRNNRR">日勤2日・休2日・夜勤2日・休2日</option><option value="WWRR">2勤2休（昼夜の区別なし）</option><option value="DDNNRRRR">日勤2日・夜勤2日・休4日</option></select></label>
+  <label>表示する年<select name="year"></select></label>
+  <label>勤務がわかる日<input type="date" name="anchor" min="1900-01-01" max="2100-12-31" required></label>
+  <label>その日は何日目？<select name="phase" data-format="{n}日目・{state}"></select></label>
+  <p class="tip">年の途中からでも計算できます。日勤と夜勤が交互に4日ずつ続く場合、最初の夜勤は7日目です。</p>
+  <button class="download">1年分の勤務表を作る</button>
+</form>
+<section id="calendar" class="panel" hidden>
+  <h2 tabindex="-1"><span id="year"></span>の勤務表</h2>
+  <div class="stats">
+    <span>出勤日数<strong id="on"></strong></span>
+    <span>休日数<strong id="off"></strong></span>
+    <span>土日連休の回数<strong id="weekends"></strong></span>
+  </div>
+  <label class="month">月を選ぶ<select id="month"></select></label>
+  <div class="days" id="week" aria-hidden="true"></div>
+  <ol class="days" id="dates"></ol>
+  <p id="month-count" aria-live="polite"></p>
+  <p class="note">夜勤は出勤日で数えます。「休み」は新たな勤務が始まらない日で、夜勤明けを含む場合があります。土日連休は同じ年の土曜と翌日がともに休みの場合に、土曜の月に数えます。祝日や有休、勤務変更は自動で反映されません。</p>
+  <div class="actions">
+    <a class="download" download id="csv">年間CSVを保存</a>
+    <button type="button" id="share">勤務表のリンクをコピー</button>
+  </div>
+  <p class="note">共有リンクには基準日、表示する年月、勤務パターンとその日が何日目かが含まれます。計算はブラウザ内で行います。</p>
+  <span role="status" data-done="リンクをコピーしました"></span>
+  <label hidden id="manual">下のリンクをコピーしてください<input readonly type="url"></label>
+  <table class="totals">
+    <caption>表示する年</caption>
+    <thead><tr><th scope="col">月</th><th scope="col">出勤日数</th><th scope="col">休日数</th><th scope="col">土日連休の回数</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+<noscript>計算するにはJavaScriptを有効にしてください。下の計算例はそのまま読めます。</noscript>
+</div></section>
+<div class="wrap tool-body">
+<article>
+<h2>4勤2休のシフト表の例</h2>
+<p>2027年1月1日を日勤初日とした場合</p>
+<table class="example">
+<thead><tr><th scope="col">日付</th><th scope="col">曜日</th><th scope="col">勤務区分</th></tr></thead>
+<tbody><tr><th scope="row">2027-01-01</th><td>金</td><td>日勤</td></tr><tr><th scope="row">2027-01-02</th><td>土</td><td>日勤</td></tr><tr><th scope="row">2027-01-03</th><td>日</td><td>日勤</td></tr><tr><th scope="row">2027-01-04</th><td>月</td><td>日勤</td></tr><tr><th scope="row">2027-01-05</th><td>火</td><td>休み</td></tr><tr><th scope="row">2027-01-06</th><td>水</td><td>休み</td></tr><tr><th scope="row">2027-01-07</th><td>木</td><td>夜勤</td></tr><tr><th scope="row">2027-01-08</th><td>金</td><td>夜勤</td></tr><tr><th scope="row">2027-01-09</th><td>土</td><td>夜勤</td></tr><tr><th scope="row">2027-01-10</th><td>日</td><td>夜勤</td></tr><tr><th scope="row">2027-01-11</th><td>月</td><td>休み</td></tr><tr><th scope="row">2027-01-12</th><td>火</td><td>休み</td></tr></tbody>
+</table>
+<a href="annual-shifts-ja-2027.csv" download>サンプルの勤務表を保存（CSV）</a>
+<h2>4勤2休の年間休日が121日と122日に分かれるのはなぜ？</h2><p>4日働いて2日休むと、6日で1サイクルです。平年は60サイクルと5日。最初の360日で120日休み、残り5日に休みが1日か2日入ります。うるう年は366日なので、同じ周期が続けば休日は122日です。会社独自の休業日や有休は含みません。</p><h2>月に何日出勤する？</h2><p>30日ある月は5サイクルで出勤20日、休日10日。31日ある月は、月初と月末が同じ勤務・休日の区分なので、1日が勤務なら21日、休みなら20日出勤します。夜勤と日勤の区別は入れ替わることがあります。</p><h2>土日が両方休みになるのはいつ？</h2><p>たとえば2027年1月1日を日勤初日とすると、最初の連休は1月5日と6日です。最初の土日連休は1月23日と24日。同じ周期なら、土日連休は6週間ごとに巡ってきます。金曜が夜勤なら土曜の退勤時刻も確かめてください。</p><h2>夜勤明けを休日として数えていい？</h2><p>この表は勤務を始める日を基準にした予定表です。22時から翌朝6時までの夜勤なら、翌日に「休み」とあっても朝6時までは勤務中です。会社の公休や法定休日の扱いは、勤務先の就業規則と確定したシフト表で確認してください。</p>
+<a class="related" href="rotating-shift-ja.html">交代勤務のシフト表作成 →</a><br>
+<a class="related" href="night-shift-hours-ja.html">夜勤の勤務時間計算 →</a>
+<details class="cite">
+  <summary>この計算ツールを紹介する</summary>
+  <p>日付や勤務パターンを含まない紹介用リンクです。</p>
+  <label>URL<input readonly value="https://arvin-manager.github.io/shiftlog-support/annual-shifts-ja.html"></label>
+  <label>Markdown<input readonly value="[4勤2休の年間休日と月ごとの出勤日数を計算する](https://arvin-manager.github.io/shiftlog-support/annual-shifts-ja.html)"></label>
+  <label>HTML<input readonly value="&lt;a href=&quot;https://arvin-manager.github.io/shiftlog-support/annual-shifts-ja.html&quot;&gt;4勤2休の年間休日と月ごとの出勤日数を計算する&lt;/a&gt;"></label>
+  <span role="status" data-copy="コピー" data-done="コピーしました"></span>
+</details>
+</article>
+<aside><img src="brand-mark.png" alt="" width="52" height="52">
+<h2><a href="ja.html">シフト手帳</a></h2><p>シフト手帳なら、iPhone・iPadで勤務表を保存し、実働時間の記録や給与の試算ができます。基本機能はアカウント不要です。</p>
+<a class="download" href="https://apps.apple.com/jp/app/id6821770294?pt=129045021&amp;ct=shiftlog_web&amp;mt=8">App Storeでダウンロード</a></aside>
+</div>
+</main>
+<footer><div class="wrap"><small>© 2026 シフト手帳</small>
+<nav aria-label="使い方"><a href="support.html?lang=ja">使い方</a><a href="privacy.html?lang=ja">プライバシー</a></nav>
+</div></footer>
+</body></html>

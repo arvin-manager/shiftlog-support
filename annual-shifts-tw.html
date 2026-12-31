@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四班二輪班表｜做二休二全年試算、Excel 班表範例（CSV）｜排班記</title>
+<meta name="description" content="選一個已知班別的日期，排出整年班表。查看每月的白班、夜班和休息天數，找出剛好連休的週末。可下載 CSV，用 Excel 開啟。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arvin-manager.github.io/shiftlog-support/annual-shifts-tw.html">
+<link rel="alternate" hreflang="zh-TW" href="https://arvin-manager.github.io/shiftlog-support/annual-shifts-tw.html">
+<link rel="alternate" hreflang="ja" href="https://arvin-manager.github.io/shiftlog-support/annual-shifts-ja.html">
+<link rel="sitemap" type="application/xml" href="https://arvin-manager.github.io/shiftlog-support/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="四班二輪班表｜做二休二全年試算、Excel 班表範例（CSV）｜排班記">
+<meta property="og:description" content="選一個已知班別的日期，排出整年班表。查看每月的白班、夜班和休息天數，找出剛好連休的週末。可下載 CSV，用 Excel 開啟。">
+<meta property="og:url" content="https://arvin-manager.github.io/shiftlog-support/annual-shifts-tw.html">
+<meta property="og:image" content="https://arvin-manager.github.io/shiftlog-support/brand-mark.png">
+<meta name="apple-itunes-app" content="app-id=6821770294, affiliate-data=pt=129045021&amp;ct=shiftlog_web">
+<link rel="icon" href="brand-mark.png">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "四班二輪，一年休幾天？", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "description": "選一個已知班別的日期，排出整年班表。查看每月的白班、夜班和休息天數，找出剛好連休的週末。可下載 CSV，用 Excel 開啟。", "inLanguage": "zh-TW", "url": "https://arvin-manager.github.io/shiftlog-support/annual-shifts-tw.html", "image": "https://arvin-manager.github.io/shiftlog-support/brand-mark.png"}</script>
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="annual.css">
+<script defer src="annual.js"></script>
+</head>
+<body class="tool annual">
+<a class="skip-link" href="#content">跳到主要內容</a>
+<header><div class="wrap"><div class="brand"><img src="brand-mark.png" alt="" width="36" height="36">排班記</div><nav aria-label="語言"><a href="./" lang="en" hreflang="en">English</a> <span aria-current="page">繁體中文</span> <a href="annual-shifts-ja.html" lang="ja" hreflang="ja">日本語</a> <a href="ko.html" lang="ko" hreflang="ko">한국어</a> <a href="de.html" lang="de" hreflang="de">Deutsch</a></nav></div></header>
+<main id="content">
+<section class="tool-hero">
+<div class="wrap">
+<a class="back" href="zh-tw.html">‹ 排班記</a>
+<h1>四班二輪，一年休幾天？</h1>
+<p class="lead">選一個已知班別的日期，排出整年班表。查看每月的白班、夜班和休息天數，找出剛好連休的週末。可下載 CSV，用 Excel 開啟。</p>
+<form class="panel" id="annual" hidden data-d="白班" data-n="夜班" data-r="休息" data-w="上班">
+  <label>輪班順序<select name="cycle"><option value="DDRRNNRR">白白休休・夜夜休休</option><option value="DDNNRRRR">白白夜夜・休休休休</option><option value="WWRR">做二休二（不分日夜）</option><option value="DDDDRRNNNNRR">四白二休・四夜二休</option><option value="WWWWRR">做四休二（不分日夜）</option></select></label>
+  <label>班表年度<select name="year"></select></label>
+  <label>已知班別的日期<input type="date" name="anchor" min="1900-01-01" max="2100-12-31" required></label>
+  <label>當天是週期的第幾天？<select name="phase" data-format="第 {n} 天・{state}"></select></label>
+  <p class="tip">先用第一個白班試算，再對照公司班表的第一個夜班。若同一班別連上兩天，記得選對第一天或第二天。</p>
+  <button class="download">排出全年班表</button>
+</form>
+<section id="calendar" class="panel" hidden>
+  <h2 tabindex="-1"><span id="year"></span>年度班表</h2>
+  <div class="stats">
+    <span>上班天數<strong id="on"></strong></span>
+    <span>休息天數<strong id="off"></strong></span>
+    <span>週末連休次數<strong id="weekends"></strong></span>
+  </div>
+  <label class="month">查看月份<select id="month"></select></label>
+  <div class="days" id="week" aria-hidden="true"></div>
+  <ol class="days" id="dates"></ol>
+  <p id="month-count" aria-live="polite"></p>
+  <p class="note">以開始上班那天計算。休息日代表沒有新的班次開始，前一晚的夜班可能還沒結束。週末以同一年內週六和週日都排休為準，跨月時算在週六所在的月份。國定假日、調班和請假請另行核對。</p>
+  <div class="actions">
+    <a class="download" download id="csv">下載全年 CSV</a>
+    <button type="button" id="share">複製這份班表連結</button>
+  </div>
+  <p class="note">分享連結會包含日期、年度、月份和輪班進度。試算資料只在瀏覽器處理。</p>
+  <span role="status" data-done="已複製班表連結"></span>
+  <label hidden id="manual">請複製下方連結<input readonly type="url"></label>
+  <table class="totals">
+    <caption>班表年度</caption>
+    <thead><tr><th scope="col">月份</th><th scope="col">上班天數</th><th scope="col">休息天數</th><th scope="col">週末連休次數</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+<noscript>開啟 JavaScript 即可試算，也可以直接參考下方的範例。</noscript>
+</div></section>
+<div class="wrap tool-body">
+<article>
+<h2>四班二輪班表範例</h2>
+<p>假設 2027 年 1 月 1 日是第一個白班</p>
+<table class="example">
+<thead><tr><th scope="col">日期</th><th scope="col">星期</th><th scope="col">班別</th></tr></thead>
+<tbody><tr><th scope="row">2027-01-01</th><td>五</td><td>白班</td></tr><tr><th scope="row">2027-01-02</th><td>六</td><td>白班</td></tr><tr><th scope="row">2027-01-03</th><td>日</td><td>休息</td></tr><tr><th scope="row">2027-01-04</th><td>一</td><td>休息</td></tr><tr><th scope="row">2027-01-05</th><td>二</td><td>夜班</td></tr><tr><th scope="row">2027-01-06</th><td>三</td><td>夜班</td></tr><tr><th scope="row">2027-01-07</th><td>四</td><td>休息</td></tr><tr><th scope="row">2027-01-08</th><td>五</td><td>休息</td></tr></tbody>
+</table>
+<a href="annual-shifts-tw-2027.csv" download>下載範例班表（CSV）</a>
+<h2>四班二輪和做二休二一樣嗎？</h2><p>四班二輪說的是四組人輪流接兩個班別。做二休二說的是個人連上兩天、再休兩天。有人固定上夜班，有人每次連休後換班。若你的班表是兩天白班、兩天夜班才休四天，請選「白白夜夜・休休休休」。兩種排法八天都上四天班，但休假的日期不同。</p><h2>做二休二一個月上幾天班？</h2><p>28 天剛好排完七輪，上班 14 天。30 天的月份可能上 14、15 或 16 天。以 2027 年為例，1 月 1 日從第一個白班開始，1 月上 16 天，2 月上 14 天。3 月 1 日是休息日，不會從白班重新開始。</p><h2>一年休 182 天還是 183 天？</h2><p>做二休二每四天休兩天。平年 365 天可排 91 輪，還剩一天。如果這一天上班，全年休 182 天。如果這一天排休，全年休 183 天。這是依週期排出的休息日，不能直接當作法定假日或用來算加班費。</p><h2>家人想知道哪個週末能出遊，怎麼看？</h2><p>先看每月「週末連休次數」，再點月份看日期。如果週五晚上 7 點上班、週六早上 7 點下班，週六雖然標示休息，早上仍在交班。要安排早班車，還要看週五是否排夜班。</p>
+<a class="related" href="rotating-shift-tw.html">做二休二班表產生器 →</a><br>
+<a class="related" href="night-shift-hours-tw.html">跨日夜班工時計算器 →</a>
+<details class="cite">
+  <summary>在文章或社團引用這個工具</summary>
+  <p>以下連結不含你的排班日期和輪班進度。</p>
+  <label>網址<input readonly value="https://arvin-manager.github.io/shiftlog-support/annual-shifts-tw.html"></label>
+  <label>Markdown<input readonly value="[四班二輪班表與全年休假日試算](https://arvin-manager.github.io/shiftlog-support/annual-shifts-tw.html)"></label>
+  <label>HTML<input readonly value="&lt;a href=&quot;https://arvin-manager.github.io/shiftlog-support/annual-shifts-tw.html&quot;&gt;四班二輪班表與全年休假日試算&lt;/a&gt;"></label>
+  <span role="status" data-copy="複製" data-done="已複製"></span>
+</details>
+</article>
+<aside><img src="brand-mark.png" alt="" width="52" height="52">
+<h2><a href="zh-tw.html">排班記</a></h2><p>用排班記在 iPhone 或 iPad 保存班表、記錄實際工時，發薪前先看預估薪資。基本功能免註冊。</p>
+<a class="download" href="https://apps.apple.com/tw/app/id6821770294?pt=129045021&amp;ct=shiftlog_web&amp;mt=8">在 App Store 下載</a></aside>
+</div>
+</main>
+<footer><div class="wrap"><small>© 2026 排班記</small>
+<nav aria-label="使用幫助"><a href="support.html?lang=zh-TW">使用幫助</a><a href="privacy.html?lang=zh-TW">隱私政策</a></nav>
+</div></footer>
+</body></html>
