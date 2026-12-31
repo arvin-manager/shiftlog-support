@@ -1,0 +1,15 @@
+https://arvin-manager.github.io/shiftlog-support/
+https://arvin-manager.github.io/shiftlog-support/de.html
+https://arvin-manager.github.io/shiftlog-support/ja.html
+https://arvin-manager.github.io/shiftlog-support/ko.html
+https://arvin-manager.github.io/shiftlog-support/night-shift-hours-de.html
+https://arvin-manager.github.io/shiftlog-support/night-shift-hours-en.html
+https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ja.html
+https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ko.html
+https://arvin-manager.github.io/shiftlog-support/night-shift-hours-tw.html
+https://arvin-manager.github.io/shiftlog-support/rotating-shift-de.html
+https://arvin-manager.github.io/shiftlog-support/rotating-shift-en.html
+https://arvin-manager.github.io/shiftlog-support/rotating-shift-ja.html
+https://arvin-manager.github.io/shiftlog-support/rotating-shift-ko.html
+https://arvin-manager.github.io/shiftlog-support/rotating-shift-tw.html
+https://arvin-manager.github.io/shiftlog-support/zh-tw.html
