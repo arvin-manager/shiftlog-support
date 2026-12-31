@@ -70,3 +70,13 @@ aside h2 a { text-decoration: none; }
   #rotation-summary span:first-child { width: 100%; }
   #hours-form .stats > :first-child { flex-basis: 100%; }
 }
+.public-share { margin-top: 1.5rem; }
+.public-share p { color: var(--muted); margin: .25rem 0 .65rem; font-size: .92rem; }
+.public-share a {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .4rem 1rem; min-height: 44px; min-width: 5rem; margin-right: .6rem;
+  font-weight: 650; text-decoration: none; border-radius: .75rem; background: var(--tint);
+}
+.public-share a:hover { text-decoration: underline; }
+.worked-example a { display: inline-block; padding-block: .65rem; min-height: 44px; }
+body:has(#rotation-form[hidden]) .worked-example { display: none; }

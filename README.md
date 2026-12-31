@@ -1,6 +1,6 @@
 # ShiftLog for iPhone and iPad
 
-Plan a rotating schedule, track hours across midnight and estimate pay. Try either calculator in your browser. No account is required.
+Plan a rotating schedule, track hours across midnight and estimate pay. Try the calculators in your browser. No account is required.
 
 | Language | App | 30-day schedule | Hours worked |
 | --- | --- | --- | --- |
@@ -14,6 +14,8 @@ Plan a rotating schedule, track hours across midnight and estimate pay. Try eith
 
 - [四班二輪年度班表](https://arvin-manager.github.io/shiftlog-support/annual-shifts-tw.html) — 用一個已知的白班或夜班對齊週期，查每個月有幾次週六、週日連休。[下載 2027 年班表範例](https://arvin-manager.github.io/shiftlog-support/annual-shifts-tw-2027.csv)
 - [4勤2休の年間カレンダー](https://arvin-manager.github.io/shiftlog-support/annual-shifts-ja.html) — 月ごとの出勤日数と年間休日を計算できます。[2027年の勤務表サンプル](https://arvin-manager.github.io/shiftlog-support/annual-shifts-ja-2027.csv)
+- [做二休二，從第二個白班開始排](https://arvin-manager.github.io/shiftlog-support/rotating-shift-tw.html#date=2027-01-01&day=2&cycle=22) · [對照全年班表](https://arvin-manager.github.io/shiftlog-support/annual-shifts-tw.html#year=2027&month=1&date=2027-01-01&cycle=DDRRNNRR&day=2)
+- [4勤2休で月末が夜勤4日目の場合](https://arvin-manager.github.io/shiftlog-support/rotating-shift-ja.html#date=2027-01-31&day=4&cycle=42) · [翌月の勤務例](https://arvin-manager.github.io/shiftlog-support/annual-shifts-ja.html#year=2027&month=2&date=2027-01-31&cycle=DDDDRRNNNNRR&day=10)
 
 [Worked examples · 排班說明 · 使い方](https://github.com/arvin-manager/shiftlog-support/wiki) · [Support](https://arvin-manager.github.io/shiftlog-support/support.html) · [Privacy](https://arvin-manager.github.io/shiftlog-support/privacy.html) · [Report a problem](https://github.com/arvin-manager/shiftlog-support/issues)
 
