@@ -1,11 +1,8 @@
 # ShiftLog website
 
-Static GitHub Pages site for ShiftLog. The product pages are plain HTML and work without JavaScript. They use a shared stylesheet and localized screenshots.
+GitHub Pages serves the main branch from the root of the support repository. All product pages and worked examples are static HTML.
 
-- English at the root, with `zh-tw.html`, `ja.html`, `ko.html`, and `de.html` as alternate locales. Keep each page's canonical URL and reciprocal language links in sync.
-- `rotating-shift-tw.html` generates a 30-day 2-on, 2-off schedule in Traditional Chinese. Its examples are readable without JavaScript. Shared schedules use a URL fragment to keep the date out of the page request.
-- `sitemap.xml` lists the product pages and rotation guide.
-- Existing support and privacy URLs still use `?lang=`. Old homepage language URLs redirect to the corresponding product pages.
-- Download buttons and Safari Smart App Banners share the `shiftlog_web` App Store Connect campaign. Traditional Chinese download buttons point to the Taiwan storefront. The website uses no third-party tracking scripts or tracking cookies.
-
-GitHub Pages publishes the support repository's main branch from its root.
+- Five product pages use English at the root and Traditional Chinese, Japanese, Korean and German at zh-tw.html, ja.html, ko.html and de.html.
+- Each language has a rotating-shift calculator (2 on / 2 off, 4 on / 2 off, 4 on / 4 off) and an overnight-hours calculator. The schedule link stores only the date, cycle day and pattern in the fragment. Older links without a pattern still use 2 on / 2 off.
+- sitemap.xml lists all 15 canonical pages. Keep language links reciprocal within each set of five. The homepage still handles old language queries and support and privacy pages still use the lang parameter.
+- Store links and Smart App Banners keep the shiftlog_web campaign. The calculators run locally without analytics scripts, cookies or server-side storage.

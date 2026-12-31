@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교대근무표 만들기 | 2일 근무 2일 휴무 · 4일 근무 2일 휴무 | 근무수첩</title>
+<meta name="description" content="시작일과 근무 순서를 선택하면 30일간의 교대근무 달력을 무료로 만들 수 있어요. 다음 출근일과 연휴를 확인해 보세요.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-ko.html">
+<link rel="alternate" hreflang="en" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-en.html">
+<link rel="alternate" hreflang="zh-TW" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-tw.html">
+<link rel="alternate" hreflang="ja" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-ja.html">
+<link rel="alternate" hreflang="ko" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-ko.html">
+<link rel="alternate" hreflang="de" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-de.html">
+<link rel="alternate" hreflang="x-default" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-en.html">
+<link rel="sitemap" type="application/xml" href="https://arvin-manager.github.io/shiftlog-support/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="교대근무표 만들기 | 2일 근무 2일 휴무 · 4일 근무 2일 휴무 | 근무수첩">
+<meta property="og:description" content="시작일과 근무 순서를 선택하면 30일간의 교대근무 달력을 무료로 만들 수 있어요. 다음 출근일과 연휴를 확인해 보세요.">
+<meta property="og:url" content="https://arvin-manager.github.io/shiftlog-support/rotating-shift-ko.html">
+<meta property="og:image" content="https://arvin-manager.github.io/shiftlog-support/brand-mark.png">
+<meta name="apple-itunes-app" content="app-id=6821770294, affiliate-data=pt=129045021&amp;ct=shiftlog_web">
+<link rel="icon" href="brand-mark.png">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "교대근무표 만들기", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "KRW"}, "description": "시작일과 근무 순서를 선택하면 30일간의 교대근무 달력을 무료로 만들 수 있어요. 다음 출근일과 연휴를 확인해 보세요.", "inLanguage": "ko", "url": "https://arvin-manager.github.io/shiftlog-support/rotating-shift-ko.html", "image": "https://arvin-manager.github.io/shiftlog-support/brand-mark.png"}</script>
+<link rel="stylesheet" href="tools.css">
+<script defer src="rotation-calculator.js"></script>
+</head>
+<body class="tool">
+<a class="skip-link" href="#content">본문으로</a>
+<header><div class="wrap"><div class="brand"><img src="brand-mark.png" alt="" width="36" height="36">근무수첩</div><nav aria-label="언어"><a href="rotating-shift-en.html" lang="en" hreflang="en">English</a> <a href="rotating-shift-tw.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a> <a href="rotating-shift-ja.html" lang="ja" hreflang="ja">日本語</a> <span aria-current="page">한국어</span> <a href="rotating-shift-de.html" lang="de" hreflang="de">Deutsch</a></nav></div></header>
+<main id="content">
+<section class="tool-hero">
+<div class="wrap">
+<a class="back" href="ko.html">‹ 근무수첩</a>
+<h1>교대근무표 만들기</h1>
+<p class="lead">시작일과 근무 순서를 선택하면 30일간의 교대근무 달력을 무료로 만들 수 있어요. 다음 출근일과 연휴를 확인해 보세요.</p>
+<form id="rotation-form" class="panel" hidden>
+  <label>근무 주기<select id="cycle" name="cycle"><option value="22">2일 근무 2일 휴무</option><option value="42">4일 근무 2일 휴무</option><option value="44">4일 근무 4일 휴무</option></select></label>
+  <label>시작일<input id="rotation-date" name="date" type="date" min="1900-01-01" max="2099-12-31" required></label>
+  <label>시작일은 주기의 며칠째인가요?<select name="phase" data-phase="{n}일차 · {state}" data-work="근무" data-off="휴무"></select></label>
+  <button class="download">30일 근무표 만들기</button>
+</form>
+<section id="rotation-result" class="panel result" hidden>
+  <h2 tabindex="-1">30일 근무표</h2>
+  <div class="stats">
+    <div>시작일 다음 날부터 첫 출근일<strong id="next-work"></strong></div>
+    <div>다음 연속 휴무 기간<strong id="next-rest"></strong></div>
+  </div>
+  <p id="rotation-summary"></p>
+  <div id="weekdays" aria-hidden="true"></div>
+  <ol id="rotation-days"></ol>
+  <button type="button" id="rotation-copy" data-done="링크를 복사했어요.">근무표 링크 복사</button>
+  <span role="status"></span>
+  <label id="fallback" hidden>링크를 선택해 복사하세요.<input type="url" readonly></label>
+</section>
+
+<noscript><p>계산하려면 자바스크립트를 켜 주세요. 아래 예시는 바로 볼 수 있어요.</p></noscript>
+<p class="note">근무를 시작하는 날짜를 기준으로 표시해요. 야간 근무는 휴무일 아침까지 이어질 수 있어요. 공유 링크에는 시작일과 근무 주기, 선택한 순서만 포함돼요. 계산은 이 브라우저에서만 이루어져요.</p>
+</div>
+</section>
+<div class="wrap tool-body">
+<article>
+<h2>주주휴휴야야휴휴는 어떻게 입력하나요?</h2>
+<p>근무일과 쉬는 날만 보려면 2일 근무 2일 휴무를 선택하세요. 첫 주간 근무와 첫 야간 근무는 모두 1일차에 해당해요. 주간과 야간을 구분하려면 근무수첩에서 8일 주기로 설정하세요.</p>
+<h2>4일 근무 2일 휴무면 한 달에 며칠 일하나요?</h2>
+<p>6일마다 같은 일정이 반복돼요. 30일 동안 다섯 번 반복되므로 근무일은 20일, 휴무일은 10일이에요. 31일이 있는 달은 첫날과 마지막 날의 근무 여부가 같아요.</p>
+<h2>동료와 하루만 근무를 바꿨다면?</h2>
+<p>이 달력은 같은 주기를 반복해요. 근무수첩에서 기존 주기는 그대로 두고 교대한 날짜의 근무만 수정하세요.</p>
+<a class="related" href="night-shift-hours-ko.html">야간 근무시간 계산기 →</a>
+</article>
+<aside><img src="brand-mark.png" alt="" width="52" height="52">
+<h2><a href="ko.html">근무수첩</a></h2><p>근무수첩에서 근무표를 저장하고 실제 근무시간과 예상 급여를 확인하세요. iPhone과 iPad에서 가입 없이 기본 기능을 쓸 수 있어요.</p>
+<a class="download" href="https://apps.apple.com/kr/app/id6821770294?pt=129045021&amp;ct=shiftlog_web&amp;mt=8">App Store에서 다운로드</a></aside>
+</div>
+</main>
+<footer><div class="wrap"><small>© 2026 근무수첩</small>
+<nav aria-label="사용 도움말"><a href="support.html?lang=ko">사용 도움말</a><a href="privacy.html?lang=ko">개인정보</a></nav>
+</div></footer>
+</body></html>

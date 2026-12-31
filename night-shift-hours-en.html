@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overnight Shift Calculator With Unpaid Breaks | ShiftLog</title>
+<meta name="description" content="Calculate hours worked across midnight. Enter your start time, finish time and unpaid break to get hours and minutes plus decimal hours for your timesheet.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-en.html">
+<link rel="alternate" hreflang="en" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-en.html">
+<link rel="alternate" hreflang="zh-TW" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-tw.html">
+<link rel="alternate" hreflang="ja" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ja.html">
+<link rel="alternate" hreflang="ko" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ko.html">
+<link rel="alternate" hreflang="de" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-de.html">
+<link rel="alternate" hreflang="x-default" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-en.html">
+<link rel="sitemap" type="application/xml" href="https://arvin-manager.github.io/shiftlog-support/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Overnight Shift Calculator With Unpaid Breaks | ShiftLog">
+<meta property="og:description" content="Calculate hours worked across midnight. Enter your start time, finish time and unpaid break to get hours and minutes plus decimal hours for your timesheet.">
+<meta property="og:url" content="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-en.html">
+<meta property="og:image" content="https://arvin-manager.github.io/shiftlog-support/brand-mark.png">
+<meta name="apple-itunes-app" content="app-id=6821770294, affiliate-data=pt=129045021&amp;ct=shiftlog_web">
+<link rel="icon" href="brand-mark.png">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Overnight shift calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}, "description": "Calculate hours worked across midnight. Enter your start time, finish time and unpaid break to get hours and minutes plus decimal hours for your timesheet.", "inLanguage": "en", "url": "https://arvin-manager.github.io/shiftlog-support/night-shift-hours-en.html", "image": "https://arvin-manager.github.io/shiftlog-support/brand-mark.png"}</script>
+<link rel="stylesheet" href="tools.css">
+<script defer src="hours-calculator.js"></script>
+</head>
+<body class="tool">
+<a class="skip-link" href="#content">Skip to content</a>
+<header><div class="wrap"><div class="brand"><img src="brand-mark.png" alt="" width="36" height="36">ShiftLog</div><nav aria-label="Languages"><span aria-current="page">English</span> <a href="night-shift-hours-tw.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a> <a href="night-shift-hours-ja.html" lang="ja" hreflang="ja">日本語</a> <a href="night-shift-hours-ko.html" lang="ko" hreflang="ko">한국어</a> <a href="night-shift-hours-de.html" lang="de" hreflang="de">Deutsch</a></nav></div></header>
+<main id="content">
+<section class="tool-hero">
+<div class="wrap">
+<a class="back" href="./">‹ ShiftLog</a>
+<h1>Overnight shift calculator</h1>
+<p class="lead">Calculate hours worked across midnight. Enter your start time, finish time and unpaid break to get hours and minutes plus decimal hours for your timesheet.</p>
+<form id="hours-form" class="panel" hidden data-time="{h} h {m} min" data-invalid="Check your finish time and whether you finish the next day." data-too-long="The unpaid break must be shorter than the shift.">
+  <label>Start<input name="start" type="time" required value="22:00"></label>
+  <label>Finish<input name="end" type="time" required value="06:00"></label>
+  <label>Unpaid break (minutes)<input name="unpaid" type="number" inputmode="numeric" min="0" max="1439" value="30" required></label>
+  <label class="check"><input name="next" type="checkbox" checked>Finish the next day</label>
+  <button class="download">Calculate hours</button>
+  <p role="alert" hidden></p>
+  <output class="stats" hidden>
+    <span>Hours worked<strong id="paid"></strong></span>
+    <span>Decimal hours<strong id="decimal"></strong></span>
+    <span>Shift length<strong id="gross"></strong></span>
+  </output>
+</form>
+
+<noscript><p>Enable JavaScript to try the calculator. The worked examples below are available without it.</p></noscript>
+<p class="note">Uses wall-clock times, up to 24 hours. On a daylight saving change, check elapsed time separately. Only unpaid breaks are deducted. Calculations stay in this browser.</p>
+</div>
+</section>
+<div class="wrap tool-body">
+<article>
+<h2>How many hours is 10 pm to 6 am?</h2>
+<p>Two hours before midnight plus six hours after midnight make eight hours. With a 30-minute unpaid break you worked 7 hours 30 minutes, or 7.5 decimal hours.</p>
+<h2>What if I clock out late?</h2>
+<p>For a 7 pm start and a 7:30 am finish, select the next day. Subtract a one-hour unpaid meal break from 12 hours 30 minutes to get 11 hours 30 minutes.</p>
+<h2>Which date goes on my timesheet?</h2>
+<p>ShiftLog keeps a night shift on its start date. Open that shift to record the actual finish date and time. Your employer may use different rules for overtime or night premiums.</p>
+<a class="related" href="rotating-shift-en.html">Rotating shift calculator →</a>
+</article>
+<aside><img src="brand-mark.png" alt="" width="52" height="52">
+<h2><a href="./">ShiftLog</a></h2><p>Keep your shifts on your iPhone or iPad. Record actual hours and see estimated pay before payday. No account needed for the basics.</p>
+<a class="download" href="https://apps.apple.com/app/apple-store/id6821770294?pt=129045021&amp;ct=shiftlog_web&amp;mt=8">Download on the App Store</a></aside>
+</div>
+</main>
+<footer><div class="wrap"><small>© 2026 ShiftLog</small>
+<nav aria-label="Support"><a href="support.html?lang=en">Support</a><a href="privacy.html?lang=en">Privacy</a></nav>
+</div></footer>
+</body></html>

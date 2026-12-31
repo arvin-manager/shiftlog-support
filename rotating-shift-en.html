@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotating Shift Calculator – 2 On 2 Off &amp; 4 On 4 Off | ShiftLog</title>
+<meta name="description" content="Build a free 30-day shift calendar. Pick a date and where it falls in your rotation to see your next working day and days off.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-en.html">
+<link rel="alternate" hreflang="en" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-en.html">
+<link rel="alternate" hreflang="zh-TW" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-tw.html">
+<link rel="alternate" hreflang="ja" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-ja.html">
+<link rel="alternate" hreflang="ko" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-ko.html">
+<link rel="alternate" hreflang="de" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-de.html">
+<link rel="alternate" hreflang="x-default" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-en.html">
+<link rel="sitemap" type="application/xml" href="https://arvin-manager.github.io/shiftlog-support/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rotating Shift Calculator – 2 On 2 Off &amp; 4 On 4 Off | ShiftLog">
+<meta property="og:description" content="Build a free 30-day shift calendar. Pick a date and where it falls in your rotation to see your next working day and days off.">
+<meta property="og:url" content="https://arvin-manager.github.io/shiftlog-support/rotating-shift-en.html">
+<meta property="og:image" content="https://arvin-manager.github.io/shiftlog-support/brand-mark.png">
+<meta name="apple-itunes-app" content="app-id=6821770294, affiliate-data=pt=129045021&amp;ct=shiftlog_web">
+<link rel="icon" href="brand-mark.png">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rotating shift calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}, "description": "Build a free 30-day shift calendar. Pick a date and where it falls in your rotation to see your next working day and days off.", "inLanguage": "en", "url": "https://arvin-manager.github.io/shiftlog-support/rotating-shift-en.html", "image": "https://arvin-manager.github.io/shiftlog-support/brand-mark.png"}</script>
+<link rel="stylesheet" href="tools.css">
+<script defer src="rotation-calculator.js"></script>
+</head>
+<body class="tool">
+<a class="skip-link" href="#content">Skip to content</a>
+<header><div class="wrap"><div class="brand"><img src="brand-mark.png" alt="" width="36" height="36">ShiftLog</div><nav aria-label="Languages"><span aria-current="page">English</span> <a href="rotating-shift-tw.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a> <a href="rotating-shift-ja.html" lang="ja" hreflang="ja">日本語</a> <a href="rotating-shift-ko.html" lang="ko" hreflang="ko">한국어</a> <a href="rotating-shift-de.html" lang="de" hreflang="de">Deutsch</a></nav></div></header>
+<main id="content">
+<section class="tool-hero">
+<div class="wrap">
+<a class="back" href="./">‹ ShiftLog</a>
+<h1>Rotating shift calculator</h1>
+<p class="lead">Build a free 30-day shift calendar. Pick a date and where it falls in your rotation to see your next working day and days off.</p>
+<form id="rotation-form" class="panel" hidden>
+  <label>Shift pattern<select id="cycle" name="cycle"><option value="22">2 on, 2 off</option><option value="42">4 on, 2 off</option><option value="44">4 on, 4 off</option></select></label>
+  <label>Start date<input id="rotation-date" name="date" type="date" min="1900-01-01" max="2099-12-31" required></label>
+  <label>Where are you in the cycle?<select name="phase" data-phase="Day {n} · {state}" data-work="Work" data-off="Off"></select></label>
+  <button class="download">Show 30 days</button>
+</form>
+<section id="rotation-result" class="panel result" hidden>
+  <h2 tabindex="-1">Your 30-day schedule</h2>
+  <div class="stats">
+    <div>Next workday after the start date<strong id="next-work"></strong></div>
+    <div>First full block of days off<strong id="next-rest"></strong></div>
+  </div>
+  <p id="rotation-summary"></p>
+  <div id="weekdays" aria-hidden="true"></div>
+  <ol id="rotation-days"></ol>
+  <button type="button" id="rotation-copy" data-done="Link copied">Copy schedule link</button>
+  <span role="status"></span>
+  <label id="fallback" hidden>Copy this link<input type="url" readonly></label>
+</section>
+
+<noscript><p>Enable JavaScript to try the calculator. The worked examples below are available without it.</p></noscript>
+<p class="note">The calendar counts shift start dates. An overnight shift can run into a day marked off. The link includes only the start date, pattern and cycle day. Calculations stay in this browser.</p>
+</div>
+</section>
+<div class="wrap tool-body">
+<article>
+<h2>How does 2 on, 2 off work?</h2>
+<p>If Wednesday is your first shift, you work Wednesday and Thursday, rest Friday and Saturday, then start again on Sunday. Pick day 2 if your starting date is Thursday. The cycle continues across weekends and month boundaries.</p>
+<h2>How many shifts are in a 4 on, 4 off month?</h2>
+<p>Each eight-day cycle gives you four shifts. A 30-day window beginning on the first workday contains three complete cycles plus four workdays and two days off. That makes 16 shifts. Starting on the first day off gives you 14 instead.</p>
+<h2>What happens if I swap a shift?</h2>
+<p>This calculator repeats the same pattern. For a one-off change, keep the rotation in ShiftLog and edit the affected shift. Check both dates before planning time off.</p>
+<a class="related" href="night-shift-hours-en.html">Overnight shift calculator →</a>
+</article>
+<aside><img src="brand-mark.png" alt="" width="52" height="52">
+<h2><a href="./">ShiftLog</a></h2><p>Keep your shifts on your iPhone or iPad. Record actual hours and see estimated pay before payday. No account needed for the basics.</p>
+<a class="download" href="https://apps.apple.com/app/apple-store/id6821770294?pt=129045021&amp;ct=shiftlog_web&amp;mt=8">Download on the App Store</a></aside>
+</div>
+</main>
+<footer><div class="wrap"><small>© 2026 ShiftLog</small>
+<nav aria-label="Support"><a href="support.html?lang=en">Support</a><a href="privacy.html?lang=en">Privacy</a></nav>
+</div></footer>
+</body></html>

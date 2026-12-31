@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schichtplan berechnen – 2 Tage Arbeit, 2 Tage frei | Schichtbuch</title>
+<meta name="description" content="Erstelle kostenlos einen Schichtplan für 30 Tage. Wähle deinen Schichtrhythmus und den Starttag, um den nächsten Arbeitstag und freie Tage zu sehen.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-de.html">
+<link rel="alternate" hreflang="en" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-en.html">
+<link rel="alternate" hreflang="zh-TW" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-tw.html">
+<link rel="alternate" hreflang="ja" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-ja.html">
+<link rel="alternate" hreflang="ko" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-ko.html">
+<link rel="alternate" hreflang="de" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-de.html">
+<link rel="alternate" hreflang="x-default" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-en.html">
+<link rel="sitemap" type="application/xml" href="https://arvin-manager.github.io/shiftlog-support/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Schichtplan berechnen – 2 Tage Arbeit, 2 Tage frei | Schichtbuch">
+<meta property="og:description" content="Erstelle kostenlos einen Schichtplan für 30 Tage. Wähle deinen Schichtrhythmus und den Starttag, um den nächsten Arbeitstag und freie Tage zu sehen.">
+<meta property="og:url" content="https://arvin-manager.github.io/shiftlog-support/rotating-shift-de.html">
+<meta property="og:image" content="https://arvin-manager.github.io/shiftlog-support/brand-mark.png">
+<meta name="apple-itunes-app" content="app-id=6821770294, affiliate-data=pt=129045021&amp;ct=shiftlog_web">
+<link rel="icon" href="brand-mark.png">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Schichtplan berechnen", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"}, "description": "Erstelle kostenlos einen Schichtplan für 30 Tage. Wähle deinen Schichtrhythmus und den Starttag, um den nächsten Arbeitstag und freie Tage zu sehen.", "inLanguage": "de", "url": "https://arvin-manager.github.io/shiftlog-support/rotating-shift-de.html", "image": "https://arvin-manager.github.io/shiftlog-support/brand-mark.png"}</script>
+<link rel="stylesheet" href="tools.css">
+<script defer src="rotation-calculator.js"></script>
+</head>
+<body class="tool">
+<a class="skip-link" href="#content">Zum Inhalt</a>
+<header><div class="wrap"><div class="brand"><img src="brand-mark.png" alt="" width="36" height="36">Schichtbuch</div><nav aria-label="Sprachen"><a href="rotating-shift-en.html" lang="en" hreflang="en">English</a> <a href="rotating-shift-tw.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a> <a href="rotating-shift-ja.html" lang="ja" hreflang="ja">日本語</a> <a href="rotating-shift-ko.html" lang="ko" hreflang="ko">한국어</a> <span aria-current="page">Deutsch</span></nav></div></header>
+<main id="content">
+<section class="tool-hero">
+<div class="wrap">
+<a class="back" href="de.html">‹ Schichtbuch</a>
+<h1>Schichtplan berechnen</h1>
+<p class="lead">Erstelle kostenlos einen Schichtplan für 30 Tage. Wähle deinen Schichtrhythmus und den Starttag, um den nächsten Arbeitstag und freie Tage zu sehen.</p>
+<form id="rotation-form" class="panel" hidden>
+  <label>Schichtrhythmus<select id="cycle" name="cycle"><option value="22">2 Tage Arbeit, 2 frei</option><option value="42">4 Tage Arbeit, 2 frei</option><option value="44">4 Tage Arbeit, 4 frei</option></select></label>
+  <label>Startdatum<input id="rotation-date" name="date" type="date" min="1900-01-01" max="2099-12-31" required></label>
+  <label>Welcher Tag im Rhythmus ist das?<select name="phase" data-phase="Tag {n} · {state}" data-work="Arbeit" data-off="Frei"></select></label>
+  <button class="download">30 Tage anzeigen</button>
+</form>
+<section id="rotation-result" class="panel result" hidden>
+  <h2 tabindex="-1">Dein Schichtplan für 30 Tage</h2>
+  <div class="stats">
+    <div>Erster Arbeitstag nach dem Startdatum<strong id="next-work"></strong></div>
+    <div>Nächster voller Freizeitblock<strong id="next-rest"></strong></div>
+  </div>
+  <p id="rotation-summary"></p>
+  <div id="weekdays" aria-hidden="true"></div>
+  <ol id="rotation-days"></ol>
+  <button type="button" id="rotation-copy" data-done="Link kopiert">Link zum Schichtplan kopieren</button>
+  <span role="status"></span>
+  <label id="fallback" hidden>Link auswählen und kopieren<input type="url" readonly></label>
+</section>
+
+<noscript><p>Aktiviere JavaScript für den Rechner. Die Beispiele unten kannst du direkt lesen.</p></noscript>
+<p class="note">Es zählt der Tag des Schichtbeginns. Eine Nachtschicht kann bis in einen freien Tag reichen. Der Link enthält nur Startdatum, Schichtrhythmus und Tag im Zyklus. Die Berechnung erfolgt nur in deinem Browser.</p>
+</div>
+</section>
+<div class="wrap tool-body">
+<article>
+<h2>Wie funktioniert der Rhythmus 2 Tage Arbeit, 2 Tage frei?</h2>
+<p>Beginnst du am Mittwoch mit der ersten Schicht, arbeitest du Mittwoch und Donnerstag. Freitag und Samstag hast du frei. Am Sonntag beginnt der nächste Zyklus. Für einen Plan ab Donnerstag wählst du Tag 2.</p>
+<h2>Wie viele Arbeitstage ergeben 4 Tage Arbeit und 4 Tage frei?</h2>
+<p>Ein Zyklus dauert acht Tage. In 30 Tagen ab dem ersten Arbeitstag arbeitest du 16 Tage. Beginnst du die Rechnung am ersten freien Tag, sind es nur 14 Arbeitstage.</p>
+<h2>Was passiert bei einem Schichttausch?</h2>
+<p>Der Rechner wiederholt den gewählten Rhythmus auch über den Monatswechsel. Einzelne Änderungen kannst du in Schichtbuch direkt an den betroffenen Tagen eintragen.</p>
+<a class="related" href="night-shift-hours-de.html">Nachtschicht berechnen →</a>
+</article>
+<aside><img src="brand-mark.png" alt="" width="52" height="52">
+<h2><a href="de.html">Schichtbuch</a></h2><p>Speichere deinen Schichtplan in Schichtbuch auf dem iPhone oder iPad. Erfasse Arbeitszeiten und schätze deinen Lohn. Die Grundfunktionen laufen ohne Konto.</p>
+<a class="download" href="https://apps.apple.com/de/app/id6821770294?pt=129045021&amp;ct=shiftlog_web&amp;mt=8">Im App Store laden</a></aside>
+</div>
+</main>
+<footer><div class="wrap"><small>© 2026 Schichtbuch</small>
+<nav aria-label="Hilfe"><a href="support.html?lang=de">Hilfe</a><a href="privacy.html?lang=de">Datenschutz</a></nav>
+</div></footer>
+</body></html>

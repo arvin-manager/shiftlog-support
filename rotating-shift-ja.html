@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4勤2休・2勤2休のシフト表を無料作成｜シフト手帳</title>
+<meta name="description" content="4勤2休、2勤2休、4勤4休の勤務カレンダーを30日分作成。開始日とサイクルの何日目かを選ぶと、次の出勤日や連休がわかります。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-ja.html">
+<link rel="alternate" hreflang="en" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-en.html">
+<link rel="alternate" hreflang="zh-TW" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-tw.html">
+<link rel="alternate" hreflang="ja" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-ja.html">
+<link rel="alternate" hreflang="ko" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-ko.html">
+<link rel="alternate" hreflang="de" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-de.html">
+<link rel="alternate" hreflang="x-default" href="https://arvin-manager.github.io/shiftlog-support/rotating-shift-en.html">
+<link rel="sitemap" type="application/xml" href="https://arvin-manager.github.io/shiftlog-support/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="4勤2休・2勤2休のシフト表を無料作成｜シフト手帳">
+<meta property="og:description" content="4勤2休、2勤2休、4勤4休の勤務カレンダーを30日分作成。開始日とサイクルの何日目かを選ぶと、次の出勤日や連休がわかります。">
+<meta property="og:url" content="https://arvin-manager.github.io/shiftlog-support/rotating-shift-ja.html">
+<meta property="og:image" content="https://arvin-manager.github.io/shiftlog-support/brand-mark.png">
+<meta name="apple-itunes-app" content="app-id=6821770294, affiliate-data=pt=129045021&amp;ct=shiftlog_web">
+<link rel="icon" href="brand-mark.png">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "交代勤務のシフト表作成", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "JPY"}, "description": "4勤2休、2勤2休、4勤4休の勤務カレンダーを30日分作成。開始日とサイクルの何日目かを選ぶと、次の出勤日や連休がわかります。", "inLanguage": "ja", "url": "https://arvin-manager.github.io/shiftlog-support/rotating-shift-ja.html", "image": "https://arvin-manager.github.io/shiftlog-support/brand-mark.png"}</script>
+<link rel="stylesheet" href="tools.css">
+<script defer src="rotation-calculator.js"></script>
+</head>
+<body class="tool">
+<a class="skip-link" href="#content">本文へ</a>
+<header><div class="wrap"><div class="brand"><img src="brand-mark.png" alt="" width="36" height="36">シフト手帳</div><nav aria-label="言語"><a href="rotating-shift-en.html" lang="en" hreflang="en">English</a> <a href="rotating-shift-tw.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a> <span aria-current="page">日本語</span> <a href="rotating-shift-ko.html" lang="ko" hreflang="ko">한국어</a> <a href="rotating-shift-de.html" lang="de" hreflang="de">Deutsch</a></nav></div></header>
+<main id="content">
+<section class="tool-hero">
+<div class="wrap">
+<a class="back" href="ja.html">‹ シフト手帳</a>
+<h1>交代勤務のシフト表作成</h1>
+<p class="lead">4勤2休、2勤2休、4勤4休の勤務カレンダーを30日分作成。開始日とサイクルの何日目かを選ぶと、次の出勤日や連休がわかります。</p>
+<form id="rotation-form" class="panel" hidden>
+  <label>勤務パターン<select id="cycle" name="cycle"><option value="22">2勤2休</option><option value="42">4勤2休</option><option value="44">4勤4休</option></select></label>
+  <label>開始日<input id="rotation-date" name="date" type="date" min="1900-01-01" max="2099-12-31" required></label>
+  <label>開始日はサイクルの何日目？<select name="phase" data-phase="{n}日目・{state}" data-work="出勤" data-off="休み"></select></label>
+  <button class="download">30日分のシフト表を作成</button>
+</form>
+<section id="rotation-result" class="panel result" hidden>
+  <h2 tabindex="-1">30日間の勤務カレンダー</h2>
+  <div class="stats">
+    <div>開始日の翌日以降の出勤日<strong id="next-work"></strong></div>
+    <div>次の連休（初日から）<strong id="next-rest"></strong></div>
+  </div>
+  <p id="rotation-summary"></p>
+  <div id="weekdays" aria-hidden="true"></div>
+  <ol id="rotation-days"></ol>
+  <button type="button" id="rotation-copy" data-done="リンクをコピーしました">シフト表のリンクをコピー</button>
+  <span role="status"></span>
+  <label id="fallback" hidden>リンクを選択してコピー<input type="url" readonly></label>
+</section>
+
+<noscript><p>計算するにはJavaScriptを有効にしてください。下の計算例はそのまま読めます。</p></noscript>
+<p class="note">勤務を開始する日で表示します。夜勤明けは、休みの表示でも朝まで勤務が続く場合があります。共有リンクに含まれるのは開始日、勤務パターン、サイクルの何日目かだけです。 計算はお使いのブラウザ内で完結します。</p>
+</div>
+</section>
+<div class="wrap tool-body">
+<article>
+<h2>4勤2休は月に何日出勤する？</h2>
+<p>4日出勤して2日休む6日間のサイクルです。30日間ならちょうど5回繰り返すので、出勤は20日、休みは10日です。31日目は開始日の勤務区分と同じです。</p>
+<h2>月をまたぐときは何日目から？</h2>
+<p>月末が4勤の最終日なら、翌月1日はサイクルの5日目で連休初日です。月が替わっても1日目には戻りません。</p>
+<h2>2勤2休で土日に休めるのはいつ？</h2>
+<p>木・金に出勤すれば、土・日は連休です。次は月・火が出勤、水・木が休みになります。交代で勤務日が変わったときは、シフト手帳で該当日のみ修正できます。</p>
+<a class="related" href="night-shift-hours-ja.html">夜勤の勤務時間計算 →</a>
+</article>
+<aside><img src="brand-mark.png" alt="" width="52" height="52">
+<h2><a href="ja.html">シフト手帳</a></h2><p>シフト手帳なら、iPhone・iPadで勤務表を保存し、実働時間の記録や給与の試算ができます。基本機能はアカウント不要です。</p>
+<a class="download" href="https://apps.apple.com/jp/app/id6821770294?pt=129045021&amp;ct=shiftlog_web&amp;mt=8">App Storeでダウンロード</a></aside>
+</div>
+</main>
+<footer><div class="wrap"><small>© 2026 シフト手帳</small>
+<nav aria-label="使い方"><a href="support.html?lang=ja">使い方</a><a href="privacy.html?lang=ja">プライバシー</a></nav>
+</div></footer>
+</body></html>

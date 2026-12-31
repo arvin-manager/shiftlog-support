@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachtschicht berechnen – Arbeitszeit mit Pausen | Schichtbuch</title>
+<meta name="description" content="Berechne deine Arbeitszeit über Mitternacht abzüglich unbezahlter Pausen. Das Ergebnis siehst du in Stunden und Minuten sowie in Dezimalstunden für den Stundenzettel.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-de.html">
+<link rel="alternate" hreflang="en" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-en.html">
+<link rel="alternate" hreflang="zh-TW" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-tw.html">
+<link rel="alternate" hreflang="ja" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ja.html">
+<link rel="alternate" hreflang="ko" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ko.html">
+<link rel="alternate" hreflang="de" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-de.html">
+<link rel="alternate" hreflang="x-default" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-en.html">
+<link rel="sitemap" type="application/xml" href="https://arvin-manager.github.io/shiftlog-support/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nachtschicht berechnen – Arbeitszeit mit Pausen | Schichtbuch">
+<meta property="og:description" content="Berechne deine Arbeitszeit über Mitternacht abzüglich unbezahlter Pausen. Das Ergebnis siehst du in Stunden und Minuten sowie in Dezimalstunden für den Stundenzettel.">
+<meta property="og:url" content="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-de.html">
+<meta property="og:image" content="https://arvin-manager.github.io/shiftlog-support/brand-mark.png">
+<meta name="apple-itunes-app" content="app-id=6821770294, affiliate-data=pt=129045021&amp;ct=shiftlog_web">
+<link rel="icon" href="brand-mark.png">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Nachtschicht berechnen", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"}, "description": "Berechne deine Arbeitszeit über Mitternacht abzüglich unbezahlter Pausen. Das Ergebnis siehst du in Stunden und Minuten sowie in Dezimalstunden für den Stundenzettel.", "inLanguage": "de", "url": "https://arvin-manager.github.io/shiftlog-support/night-shift-hours-de.html", "image": "https://arvin-manager.github.io/shiftlog-support/brand-mark.png"}</script>
+<link rel="stylesheet" href="tools.css">
+<script defer src="hours-calculator.js"></script>
+</head>
+<body class="tool">
+<a class="skip-link" href="#content">Zum Inhalt</a>
+<header><div class="wrap"><div class="brand"><img src="brand-mark.png" alt="" width="36" height="36">Schichtbuch</div><nav aria-label="Sprachen"><a href="night-shift-hours-en.html" lang="en" hreflang="en">English</a> <a href="night-shift-hours-tw.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a> <a href="night-shift-hours-ja.html" lang="ja" hreflang="ja">日本語</a> <a href="night-shift-hours-ko.html" lang="ko" hreflang="ko">한국어</a> <span aria-current="page">Deutsch</span></nav></div></header>
+<main id="content">
+<section class="tool-hero">
+<div class="wrap">
+<a class="back" href="de.html">‹ Schichtbuch</a>
+<h1>Nachtschicht berechnen</h1>
+<p class="lead">Berechne deine Arbeitszeit über Mitternacht abzüglich unbezahlter Pausen. Das Ergebnis siehst du in Stunden und Minuten sowie in Dezimalstunden für den Stundenzettel.</p>
+<form id="hours-form" class="panel" hidden data-time="{h} Std. {m} Min." data-invalid="Prüfe die Endzeit und ob die Schicht am Folgetag endet." data-too-long="Die Pause muss kürzer als die Schicht sein.">
+  <label>Beginn<input name="start" type="time" required value="22:00"></label>
+  <label>Ende<input name="end" type="time" required value="06:00"></label>
+  <label>Unbezahlte Pause (Min.)<input name="unpaid" type="number" inputmode="numeric" min="0" max="1439" value="30" required></label>
+  <label class="check"><input name="next" type="checkbox" checked>Ende am Folgetag</label>
+  <button class="download">Arbeitszeit berechnen</button>
+  <p role="alert" hidden></p>
+  <output class="stats" hidden>
+    <span>Arbeitszeit<strong id="paid"></strong></span>
+    <span>Dezimalstunden<strong id="decimal"></strong></span>
+    <span>Anwesenheit<strong id="gross"></strong></span>
+  </output>
+</form>
+
+<noscript><p>Aktiviere JavaScript für den Rechner. Die Beispiele unten kannst du direkt lesen.</p></noscript>
+<p class="note">Der Rechner verwendet die Uhrzeiten für bis zu 24 Stunden. Prüfe bei einer Zeitumstellung die tatsächliche Dauer separat. Bezahlte Pausen werden nicht abgezogen. Die Berechnung erfolgt nur in deinem Browser.</p>
+</div>
+</section>
+<div class="wrap tool-body">
+<article>
+<h2>Wie lange dauert eine Nachtschicht von 22 bis 6 Uhr?</h2>
+<p>Zwei Stunden vor und sechs nach Mitternacht ergeben acht Stunden. Nach Abzug einer unbezahlten halben Stunde bleiben 7 Stunden und 30 Minuten. Auf dem Stundenzettel entspricht das 7,5 Stunden.</p>
+<h2>Was zählt bei einer längeren Übergabe?</h2>
+<p>Beginnst du um 19 Uhr und gehst erst um 7:30 Uhr am Folgetag, warst du 12 Stunden und 30 Minuten vor Ort. Nach einer Stunde unbezahlter Pause bleiben 11 Stunden und 30 Minuten Arbeitszeit.</p>
+<h2>An welchem Tag trage ich die Nachtschicht ein?</h2>
+<p>Öffne in Schichtbuch die Schicht am Tag des Arbeitsbeginns und trage die tatsächliche Endzeit am Folgetag ein. Die App schätzt Nachtzuschläge und Überstundenvergütung anhand deiner Einstellungen.</p>
+<a class="related" href="rotating-shift-de.html">Schichtplan berechnen →</a>
+</article>
+<aside><img src="brand-mark.png" alt="" width="52" height="52">
+<h2><a href="de.html">Schichtbuch</a></h2><p>Speichere deinen Schichtplan in Schichtbuch auf dem iPhone oder iPad. Erfasse Arbeitszeiten und schätze deinen Lohn. Die Grundfunktionen laufen ohne Konto.</p>
+<a class="download" href="https://apps.apple.com/de/app/id6821770294?pt=129045021&amp;ct=shiftlog_web&amp;mt=8">Im App Store laden</a></aside>
+</div>
+</main>
+<footer><div class="wrap"><small>© 2026 Schichtbuch</small>
+<nav aria-label="Hilfe"><a href="support.html?lang=de">Hilfe</a><a href="privacy.html?lang=de">Datenschutz</a></nav>
+</div></footer>
+</body></html>

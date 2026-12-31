@@ -84,5 +84,10 @@ footer small { color: var(--muted); }
   .wrap { width: calc(100% - 2rem); }
   .hero .wrap, .features section { grid-template-columns: 1fr; }
   .hero .wrap { row-gap: 1.75rem; }
-  figure img { width: min(100%, 13rem); } .hero figure { width: min(100%, 19rem); } .hero figure img { width: 100%; }
+  figure img { width: min(100%, 13rem); }
+  .hero figure { width: min(100%, 19rem); }
+  .hero figure img { width: 100%; }
 }
+.tool-links { display: flex; gap: 0 1.3rem; flex-wrap: wrap; margin-top: 1rem; }
+.tool-links a { display: inline-flex; gap: .4rem; align-items: center; min-height: 44px; font-weight: 600; }
+.hero h1 span { display: inline-block; }

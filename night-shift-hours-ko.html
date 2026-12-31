@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>야간 근무시간 계산기 | 자정 넘는 근무와 휴게시간 계산 | 근무수첩</title>
+<meta name="description" content="출퇴근 시각과 무급 휴게시간을 입력하면 다음 날까지 이어지는 야간 근무의 실근로시간을 계산해요. 근무일지에 쓰기 편한 소수점 표기도 확인하세요.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ko.html">
+<link rel="alternate" hreflang="en" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-en.html">
+<link rel="alternate" hreflang="zh-TW" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-tw.html">
+<link rel="alternate" hreflang="ja" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ja.html">
+<link rel="alternate" hreflang="ko" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ko.html">
+<link rel="alternate" hreflang="de" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-de.html">
+<link rel="alternate" hreflang="x-default" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-en.html">
+<link rel="sitemap" type="application/xml" href="https://arvin-manager.github.io/shiftlog-support/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="야간 근무시간 계산기 | 자정 넘는 근무와 휴게시간 계산 | 근무수첩">
+<meta property="og:description" content="출퇴근 시각과 무급 휴게시간을 입력하면 다음 날까지 이어지는 야간 근무의 실근로시간을 계산해요. 근무일지에 쓰기 편한 소수점 표기도 확인하세요.">
+<meta property="og:url" content="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ko.html">
+<meta property="og:image" content="https://arvin-manager.github.io/shiftlog-support/brand-mark.png">
+<meta name="apple-itunes-app" content="app-id=6821770294, affiliate-data=pt=129045021&amp;ct=shiftlog_web">
+<link rel="icon" href="brand-mark.png">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "야간 근무시간 계산기", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "KRW"}, "description": "출퇴근 시각과 무급 휴게시간을 입력하면 다음 날까지 이어지는 야간 근무의 실근로시간을 계산해요. 근무일지에 쓰기 편한 소수점 표기도 확인하세요.", "inLanguage": "ko", "url": "https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ko.html", "image": "https://arvin-manager.github.io/shiftlog-support/brand-mark.png"}</script>
+<link rel="stylesheet" href="tools.css">
+<script defer src="hours-calculator.js"></script>
+</head>
+<body class="tool">
+<a class="skip-link" href="#content">본문으로</a>
+<header><div class="wrap"><div class="brand"><img src="brand-mark.png" alt="" width="36" height="36">근무수첩</div><nav aria-label="언어"><a href="night-shift-hours-en.html" lang="en" hreflang="en">English</a> <a href="night-shift-hours-tw.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a> <a href="night-shift-hours-ja.html" lang="ja" hreflang="ja">日本語</a> <span aria-current="page">한국어</span> <a href="night-shift-hours-de.html" lang="de" hreflang="de">Deutsch</a></nav></div></header>
+<main id="content">
+<section class="tool-hero">
+<div class="wrap">
+<a class="back" href="ko.html">‹ 근무수첩</a>
+<h1>야간 근무시간 계산기</h1>
+<p class="lead">출퇴근 시각과 무급 휴게시간을 입력하면 다음 날까지 이어지는 야간 근무의 실근로시간을 계산해요. 근무일지에 쓰기 편한 소수점 표기도 확인하세요.</p>
+<form id="hours-form" class="panel" hidden data-time="{h}시간 {m}분" data-invalid="퇴근 시각과 다음 날 퇴근 여부를 확인해 주세요." data-too-long="휴게시간은 출근부터 퇴근까지의 시간보다 짧아야 해요.">
+  <label>출근 시각<input name="start" type="time" required value="22:00"></label>
+  <label>퇴근 시각<input name="end" type="time" required value="06:00"></label>
+  <label>무급 휴게시간(분)<input name="unpaid" type="number" inputmode="numeric" min="0" max="1439" value="30" required></label>
+  <label class="check"><input name="next" type="checkbox" checked>다음 날 퇴근</label>
+  <button class="download">근무시간 계산</button>
+  <p role="alert" hidden></p>
+  <output class="stats" hidden>
+    <span>실근로시간<strong id="paid"></strong></span>
+    <span>소수점 표기(시간)<strong id="decimal"></strong></span>
+    <span>출근부터 퇴근까지<strong id="gross"></strong></span>
+  </output>
+</form>
+
+<noscript><p>계산하려면 자바스크립트를 켜 주세요. 아래 예시는 바로 볼 수 있어요.</p></noscript>
+<p class="note">시계에 표시된 시각을 기준으로 최대 24시간까지 계산해요. 서머타임이 바뀌는 날에는 실제 경과 시간을 따로 확인하세요. 유급 휴게시간은 빼지 마세요. 계산은 이 브라우저에서만 이루어져요.</p>
+</div>
+</section>
+<div class="wrap tool-body">
+<article>
+<h2>밤 10시부터 아침 6시까지 일하면 몇 시간인가요?</h2>
+<p>자정까지 2시간, 자정 이후 6시간으로 총 8시간이에요. 무급 휴게시간 30분을 빼면 7시간 30분, 소수로는 7.5시간이에요.</p>
+<h2>인수인계가 늦어지면 어떻게 계산하나요?</h2>
+<p>저녁 7시에 출근해 다음 날 아침 7시 30분에 퇴근했다면 12시간 30분이에요. 무급 휴게시간이 60분이면 실근로시간은 11시간 30분이에요.</p>
+<h2>어느 날짜에 기록하나요?</h2>
+<p>근무수첩에서는 야간 근무를 시작한 날짜를 열어 다음 날 실제 퇴근 시각을 기록하세요. 야간 수당과 연장근로수당은 설정한 기준에 따라 별도로 계산돼요.</p>
+<a class="related" href="rotating-shift-ko.html">교대근무표 만들기 →</a>
+</article>
+<aside><img src="brand-mark.png" alt="" width="52" height="52">
+<h2><a href="ko.html">근무수첩</a></h2><p>근무수첩에서 근무표를 저장하고 실제 근무시간과 예상 급여를 확인하세요. iPhone과 iPad에서 가입 없이 기본 기능을 쓸 수 있어요.</p>
+<a class="download" href="https://apps.apple.com/kr/app/id6821770294?pt=129045021&amp;ct=shiftlog_web&amp;mt=8">App Store에서 다운로드</a></aside>
+</div>
+</main>
+<footer><div class="wrap"><small>© 2026 근무수첩</small>
+<nav aria-label="사용 도움말"><a href="support.html?lang=ko">사용 도움말</a><a href="privacy.html?lang=ko">개인정보</a></nav>
+</div></footer>
+</body></html>

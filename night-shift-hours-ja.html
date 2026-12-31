@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜勤の勤務時間計算｜日付をまたぐシフトと休憩時間｜シフト手帳</title>
+<meta name="description" content="出勤・退勤時刻と無給の休憩時間を入力すると、日付をまたぐ夜勤の実働時間を計算できます。勤怠表用の小数表記も確認できます。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ja.html">
+<link rel="alternate" hreflang="en" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-en.html">
+<link rel="alternate" hreflang="zh-TW" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-tw.html">
+<link rel="alternate" hreflang="ja" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ja.html">
+<link rel="alternate" hreflang="ko" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ko.html">
+<link rel="alternate" hreflang="de" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-de.html">
+<link rel="alternate" hreflang="x-default" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-en.html">
+<link rel="sitemap" type="application/xml" href="https://arvin-manager.github.io/shiftlog-support/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="夜勤の勤務時間計算｜日付をまたぐシフトと休憩時間｜シフト手帳">
+<meta property="og:description" content="出勤・退勤時刻と無給の休憩時間を入力すると、日付をまたぐ夜勤の実働時間を計算できます。勤怠表用の小数表記も確認できます。">
+<meta property="og:url" content="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ja.html">
+<meta property="og:image" content="https://arvin-manager.github.io/shiftlog-support/brand-mark.png">
+<meta name="apple-itunes-app" content="app-id=6821770294, affiliate-data=pt=129045021&amp;ct=shiftlog_web">
+<link rel="icon" href="brand-mark.png">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "夜勤の勤務時間計算", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "JPY"}, "description": "出勤・退勤時刻と無給の休憩時間を入力すると、日付をまたぐ夜勤の実働時間を計算できます。勤怠表用の小数表記も確認できます。", "inLanguage": "ja", "url": "https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ja.html", "image": "https://arvin-manager.github.io/shiftlog-support/brand-mark.png"}</script>
+<link rel="stylesheet" href="tools.css">
+<script defer src="hours-calculator.js"></script>
+</head>
+<body class="tool">
+<a class="skip-link" href="#content">本文へ</a>
+<header><div class="wrap"><div class="brand"><img src="brand-mark.png" alt="" width="36" height="36">シフト手帳</div><nav aria-label="言語"><a href="night-shift-hours-en.html" lang="en" hreflang="en">English</a> <a href="night-shift-hours-tw.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a> <span aria-current="page">日本語</span> <a href="night-shift-hours-ko.html" lang="ko" hreflang="ko">한국어</a> <a href="night-shift-hours-de.html" lang="de" hreflang="de">Deutsch</a></nav></div></header>
+<main id="content">
+<section class="tool-hero">
+<div class="wrap">
+<a class="back" href="ja.html">‹ シフト手帳</a>
+<h1>夜勤の勤務時間計算</h1>
+<p class="lead">出勤・退勤時刻と無給の休憩時間を入力すると、日付をまたぐ夜勤の実働時間を計算できます。勤怠表用の小数表記も確認できます。</p>
+<form id="hours-form" class="panel" hidden data-time="{h}時間{m}分" data-invalid="退勤時刻と「翌日に退勤」の選択を確認してください。" data-too-long="休憩時間は拘束時間より短くしてください。">
+  <label>出勤時刻<input name="start" type="time" required value="22:00"></label>
+  <label>退勤時刻<input name="end" type="time" required value="06:00"></label>
+  <label>無給の休憩（分）<input name="unpaid" type="number" inputmode="numeric" min="0" max="1439" value="30" required></label>
+  <label class="check"><input name="next" type="checkbox" checked>翌日に退勤</label>
+  <button class="download">勤務時間を計算</button>
+  <p role="alert" hidden></p>
+  <output class="stats" hidden>
+    <span>実働時間<strong id="paid"></strong></span>
+    <span>小数表記（時間）<strong id="decimal"></strong></span>
+    <span>拘束時間<strong id="gross"></strong></span>
+  </output>
+</form>
+
+<noscript><p>計算するにはJavaScriptを有効にしてください。下の計算例はそのまま読めます。</p></noscript>
+<p class="note">時計の時刻をもとに最長24時間まで計算します。サマータイムの切り替え日は実際の経過時間をご確認ください。有給の休憩は差し引きません。 計算はお使いのブラウザ内で完結します。</p>
+</div>
+</section>
+<div class="wrap tool-body">
+<article>
+<h2>22時から翌朝6時までの実働は？</h2>
+<p>日付が変わるまでの2時間と翌朝の6時間で、拘束時間は8時間です。無給の休憩が30分なら実働は7時間30分。小数で記入する場合は7.5時間です。</p>
+<h2>夜勤で引き継ぎが長引いたら？</h2>
+<p>19時から翌朝7時までの予定で7時30分に退勤した場合は、12時間30分から休憩分を引きます。無給の休憩が60分なら実働は11時間30分です。</p>
+<h2>どの日付に記録する？</h2>
+<p>シフト手帳では、夜勤に入った日のシフトを開いて翌日の退勤時刻を記録します。深夜手当や残業代は設定した条件で別途試算できます。</p>
+<a class="related" href="rotating-shift-ja.html">交代勤務のシフト表作成 →</a>
+</article>
+<aside><img src="brand-mark.png" alt="" width="52" height="52">
+<h2><a href="ja.html">シフト手帳</a></h2><p>シフト手帳なら、iPhone・iPadで勤務表を保存し、実働時間の記録や給与の試算ができます。基本機能はアカウント不要です。</p>
+<a class="download" href="https://apps.apple.com/jp/app/id6821770294?pt=129045021&amp;ct=shiftlog_web&amp;mt=8">App Storeでダウンロード</a></aside>
+</div>
+</main>
+<footer><div class="wrap"><small>© 2026 シフト手帳</small>
+<nav aria-label="使い方"><a href="support.html?lang=ja">使い方</a><a href="privacy.html?lang=ja">プライバシー</a></nav>
+</div></footer>
+</body></html>

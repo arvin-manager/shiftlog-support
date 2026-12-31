@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜班工時計算器｜跨日上下班、扣除無薪休息｜排班記</title>
+<meta name="description" content="輸入上下班時間和無薪休息分鐘數，算出跨日夜班的實際工時，同時顯示幾小時幾分鐘與十進位小時，方便填工時表。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-tw.html">
+<link rel="alternate" hreflang="en" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-en.html">
+<link rel="alternate" hreflang="zh-TW" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-tw.html">
+<link rel="alternate" hreflang="ja" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ja.html">
+<link rel="alternate" hreflang="ko" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-ko.html">
+<link rel="alternate" hreflang="de" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-de.html">
+<link rel="alternate" hreflang="x-default" href="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-en.html">
+<link rel="sitemap" type="application/xml" href="https://arvin-manager.github.io/shiftlog-support/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="夜班工時計算器｜跨日上下班、扣除無薪休息｜排班記">
+<meta property="og:description" content="輸入上下班時間和無薪休息分鐘數，算出跨日夜班的實際工時，同時顯示幾小時幾分鐘與十進位小時，方便填工時表。">
+<meta property="og:url" content="https://arvin-manager.github.io/shiftlog-support/night-shift-hours-tw.html">
+<meta property="og:image" content="https://arvin-manager.github.io/shiftlog-support/brand-mark.png">
+<meta name="apple-itunes-app" content="app-id=6821770294, affiliate-data=pt=129045021&amp;ct=shiftlog_web">
+<link rel="icon" href="brand-mark.png">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "跨日夜班工時計算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "TWD"}, "description": "輸入上下班時間和無薪休息分鐘數，算出跨日夜班的實際工時，同時顯示幾小時幾分鐘與十進位小時，方便填工時表。", "inLanguage": "zh-TW", "url": "https://arvin-manager.github.io/shiftlog-support/night-shift-hours-tw.html", "image": "https://arvin-manager.github.io/shiftlog-support/brand-mark.png"}</script>
+<link rel="stylesheet" href="tools.css">
+<script defer src="hours-calculator.js"></script>
+</head>
+<body class="tool">
+<a class="skip-link" href="#content">跳到主要內容</a>
+<header><div class="wrap"><div class="brand"><img src="brand-mark.png" alt="" width="36" height="36">排班記</div><nav aria-label="語言"><a href="night-shift-hours-en.html" lang="en" hreflang="en">English</a> <span aria-current="page">繁體中文</span> <a href="night-shift-hours-ja.html" lang="ja" hreflang="ja">日本語</a> <a href="night-shift-hours-ko.html" lang="ko" hreflang="ko">한국어</a> <a href="night-shift-hours-de.html" lang="de" hreflang="de">Deutsch</a></nav></div></header>
+<main id="content">
+<section class="tool-hero">
+<div class="wrap">
+<a class="back" href="zh-tw.html">‹ 排班記</a>
+<h1>跨日夜班工時計算器</h1>
+<p class="lead">輸入上下班時間和無薪休息分鐘數，算出跨日夜班的實際工時，同時顯示幾小時幾分鐘與十進位小時，方便填工時表。</p>
+<form id="hours-form" class="panel" hidden data-time="{h} 小時 {m} 分鐘" data-invalid="請確認下班時間，以及是否隔天下班。" data-too-long="無薪休息必須短於整段班次。">
+  <label>上班時間<input name="start" type="time" required value="22:00"></label>
+  <label>下班時間<input name="end" type="time" required value="06:00"></label>
+  <label>無薪休息（分鐘）<input name="unpaid" type="number" inputmode="numeric" min="0" max="1439" value="30" required></label>
+  <label class="check"><input name="next" type="checkbox" checked>隔天下班</label>
+  <button class="download">計算工時</button>
+  <p role="alert" hidden></p>
+  <output class="stats" hidden>
+    <span>實際工時<strong id="paid"></strong></span>
+    <span>十進位小時<strong id="decimal"></strong></span>
+    <span>上下班間隔<strong id="gross"></strong></span>
+  </output>
+</form>
+
+<noscript><p>開啟 JavaScript 即可試算，也可以直接參考下方的範例。</p></noscript>
+<p class="note">依鐘面時間計算，最長 24 小時。遇到日光節約時間切換，請另外確認實際經過時間。帶薪休息不用扣除。 只在這個瀏覽器內計算。</p>
+</div>
+</section>
+<div class="wrap tool-body">
+<article>
+<h2>晚上 10 點到早上 6 點是幾小時？</h2>
+<p>午夜前 2 小時，加上隔天 6 小時，共 8 小時。扣掉 30 分鐘無薪休息，實際工時為 7 小時 30 分鐘，填十進位工時就是 7.5 小時。</p>
+<h2>夜班延後下班怎麼算？</h2>
+<p>原定 19:00 到隔天 07:00，交班到 07:30 才下班，總共經過 12 小時 30 分鐘。扣掉 60 分鐘無薪休息，實際工時是 11 小時 30 分鐘。</p>
+<h2>大夜班工時要記在哪一天？</h2>
+<p>排班記以開始上班的日期記錄班次。在當天開啟「記錄工時」，填入隔天實際下班的時間。夜班津貼和加班費則依你設定的規則另外估算。</p>
+<a class="related" href="rotating-shift-tw.html">做二休二班表產生器 →</a>
+</article>
+<aside><img src="brand-mark.png" alt="" width="52" height="52">
+<h2><a href="zh-tw.html">排班記</a></h2><p>用排班記在 iPhone 或 iPad 保存班表、記錄實際工時，發薪前先看預估薪資。基本功能免註冊。</p>
+<a class="download" href="https://apps.apple.com/tw/app/id6821770294?pt=129045021&amp;ct=shiftlog_web&amp;mt=8">在 App Store 下載</a></aside>
+</div>
+</main>
+<footer><div class="wrap"><small>© 2026 排班記</small>
+<nav aria-label="使用幫助"><a href="support.html?lang=zh-TW">使用幫助</a><a href="privacy.html?lang=zh-TW">隱私政策</a></nav>
+</div></footer>
+</body></html>
